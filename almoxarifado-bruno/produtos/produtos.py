@@ -1,27 +1,39 @@
+
 class Produto:
-    def __init__(self, nome = None, preco = 0.0, quantidade = 0, categoria = None, peso = 0, codigo = None ):
-        self.nome = nome
-        self.preco = preco
-        self.quantidade = quantidade
-        self.categoria = categoria
-        self.peso = peso
+
+    # Construtor do produto
+    def __init__(self, codigo, nome, quantidade, preco):
         self.codigo = codigo
+        self.nome = nome
+        self.quantidade = quantidade
+        self.preco = preco
 
-
+    # Verifica a situação do estoque
     def situacao(self):
         if self.quantidade == 0:
             return "Em falta"
-        elif self.quantidade < 8:
+        elif self.quantidade <= 4:
             return "Repor"
         else:
-            return "Ok"
+            return "OK"
 
+    # Retorna os dados do produto
     def listar_produtos(self):
-        return{
-            "nome": self.nome,
-            "codigo":self.codigo,
-            "quantidade": self.quantidade,
-            "categoria": self.categoria,
-            "peso": self.peso,
+        return {
             "codigo": self.codigo,
+            "nome": self.nome,
+            "quantidade": self.quantidade,
+            "preco": self.preco,
+            "situacao": self.situacao()
         }
+
+    # Registra a entrada de produtos
+    def entrada(self, qtd):
+        self.quantidade = self.quantidade + qtd
+
+    # Registra a saída de produtos
+    def saida(self, qtd):
+        if qtd <= self.quantidade:
+            self.quantidade = self.quantidade - qtd
+            return True
+        return False

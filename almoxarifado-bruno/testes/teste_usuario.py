@@ -1,9 +1,7 @@
-# testes/teste_usuario.py — confere a classe Usuario e os papéis
+
 from usuarios.usuario import Usuario
-ana = Usuario("1001", "Ana Souza", "senai123", ["solicitante"],
-supervisor="1002")
-bruno = Usuario("1002", "Bruno Lima", "senai123", ["supervisor",
-"solicitante"])
+ana = Usuario("1001", "Ana Souza", "senai123", ["solicitante"], supervisor="1002")
+bruno = Usuario("1002", "Bruno Lima", "senai123", ["supervisor", "solicitante"])
 carla = Usuario("1003", "Carla Mendes", "senai123", ["almoxarifado"])
 print("=== Senha ===")
 print("Senha certa:", ana.conferir_senha("senai123"))
