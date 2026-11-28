@@ -30,5 +30,6 @@ PERMISSOES = {
 }
 
 def papeis_validos():
- return list(PERMISSOES.keys())
+    return list(PERMISSOES.keys())
+
  
