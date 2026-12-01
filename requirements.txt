@@ -1,0 +1,9 @@
+fastapi
+
+uvicorn[standard]
+
+httpx
+
+mysql-connector-python
+
+certifi
