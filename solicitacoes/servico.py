@@ -39,3 +39,44 @@ def saida(quem, codigo, qtd):
         raise recusado(f"Saldo insuficiente: há {produto.quantidade} em estoque.")
     # Devolve os dados atualizados
     return produto.listar_produto()
+
+def aprovar(quem, numero):
+
+    pedido = _buscar_ou_404(numero)
+
+    _conferir(pedido.aprovar(quem))
+
+    repo.atualizar(pedido)          # novo: grava o status e o histórico no banco
+
+    return pedido.para_dicionario()
+
+def reprovar(quem, numero, motivo):
+    pedido = _buscar_ou_404(numero)
+    _conferir(pedido.reprovar(quem, motivo))
+    repo.atualizar(pedido)   
+    return pedido.para_dicionario()
+
+def avancar(quem, numero):
+    pedido = _buscar_ou_404(numero)
+    _conferir(pedido.avancar(quem))
+    repo.atualizar(pedido)   
+    return pedido.para_dicionario()
+
+def cancelar(quem, numero, motivo):
+    pedido = _buscar_ou_404(numero)
+    _conferir(pedido.cancelar(quem, motivo))
+    repo.atualizar(pedido)   
+    return pedido.para_dicionario()
+
+def criar(quem,itens):
+    if quem.surpervisor is None:
+        raise recusado("Inclua pelo menos um item.")
+    numero = repo.proximo+numero()
+    pedio=  SolicitacaoCompra(numero, quem.unidade, quem.matricula, quem.supervisor)
+    for item in itens:
+        pedido.adicionar_item(item["codigo"], item["nome"], item["quantidade"])
+
+    repo.salvar(pedido)
+    return pedido.para_dicionario()
+
+
